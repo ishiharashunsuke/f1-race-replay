@@ -16,7 +16,9 @@ class InsightsMenu(QMainWindow):
         
         # Keep references to opened windows
         self.opened_windows = []
-        
+        # Shared tabbed window that hosts the insight windows below
+        self._workspace = None
+
         self.setup_ui()
     
     def setup_ui(self):
@@ -187,58 +189,49 @@ class InsightsMenu(QMainWindow):
         # Keep reference to prevent garbage collection
         self.opened_windows.append(example_window)
 
+    def _get_workspace(self):
+        if self._workspace is None:
+            from src.gui.insights_workspace_window import InsightsWorkspaceWindow
+            self._workspace = InsightsWorkspaceWindow()
+        return self._workspace
+
     def launch_driver_telemetry(self):
         print("🚀 Launching: Driver Live Telemetry")
         from src.insights.driver_telemetry_window import DriverTelemetryWindow
-        window = DriverTelemetryWindow()
-        window.show()
-        self.opened_windows.append(window)
+        self._get_workspace().show_tab("driver_telemetry", "Driver Telemetry", DriverTelemetryWindow)
 
     def launch_track_position(self):
         print("🚀 Launching: Track Position Map")
         from src.insights.track_position_window import TrackPositionWindow
-        window = TrackPositionWindow()
-        window.show()
-        self.opened_windows.append(window)
+        self._get_workspace().show_tab("track_position", "Track Position", TrackPositionWindow)
 
     def launch_race_control_feed(self):
         print("🚀 Launching: Race Control Feed")
         from src.insights.race_control_feed_window import RaceControlFeedWindow
-        window = RaceControlFeedWindow()
-        window.show()
-        self.opened_windows.append(window)
+        self._get_workspace().show_tab("race_control", "Race Control", RaceControlFeedWindow)
 
     def launch_lap_time_chart(self):
         print("🚀 Launching: Lap Time & Gap Evolution")
         from src.insights.lap_time_chart_window import LapTimeChartWindow
-        window = LapTimeChartWindow()
-        window.show()
-        self.opened_windows.append(window)
+        self._get_workspace().show_tab("lap_time_chart", "Lap Time & Gap Evolution", LapTimeChartWindow)
 
     def launch_telemetry_viewer(self):
         print("🚀 Launching: Telemetry Stream Viewer")
-        try:
-            import subprocess
-            import sys
-            subprocess.Popen([sys.executable, "-m", "src.insights.telemetry_stream_viewer"])
-        except Exception as e:
-            print(f"Failed to launch telemetry viewer: {e}")
-            self.show_placeholder_message("Telemetry Stream Viewer")
-    
+        from src.insights.telemetry_stream_viewer import TelemetryStreamViewer
+        self._get_workspace().show_tab("telemetry_viewer", "Telemetry Stream Viewer", TelemetryStreamViewer)
+
     def launch_speed_monitor(self):
         print("🚀 Launching: Speed Monitor")
         self.show_placeholder_message("Speed Monitor")
-    
+
     def launch_position_tracker(self):
         print("🚀 Launching: Position Tracker")
         self.show_placeholder_message("Position Tracker")
-    
+
     def launch_tyre_strategy(self):
         print("🚀 Launching: Live Tyre Strategy")
         from src.insights.tyre_strategy_window import TyreStrategyWindow
-        window = TyreStrategyWindow()
-        window.show()
-        self.opened_windows.append(window)
+        self._get_workspace().show_tab("tyre_strategy", "Live Tyre Strategy", TyreStrategyWindow)
     
     def launch_pit_analysis(self):
         print("🚀 Launching: Pit Stop Analysis")

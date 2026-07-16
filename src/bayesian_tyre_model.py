@@ -254,10 +254,10 @@ class BayesianTyreDegradationModel:
             ~is_pit_out &
             laps["LapTime"].notna() &
             laps["Compound"].notna()
-        ]
-        
+        ].copy()
+
         laps["LapTimeSeconds"] = laps["LapTime"].dt.total_seconds()
-        
+
         laps["FuelMass"] = (
             self.config.starting_fuel -
             (laps["LapNumber"] - 1) * self.config.fuel_burn_rate
