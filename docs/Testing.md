@@ -1,44 +1,44 @@
-# Testing
+# テスト
 
-This project uses `pytest` for automated tests.
+このプロジェクトでは自動テストに `pytest` を使用しています。
 
-## Install test dependencies
+## テスト依存関係のインストール
 
-For local development, create and activate a virtual environment first:
+ローカル開発の場合は、まず仮想環境を作成して有効化してください:
 
     python3 -m venv .venv
     source .venv/bin/activate
 
-Then install the development requirements:
+その後、開発用の依存関係をインストールします:
 
     python -m pip install --upgrade pip
     python -m pip install -r requirements-dev.txt
 
-## Run the test suite
+## テストスイートの実行
 
-Run all tests with:
+すべてのテストを実行するには:
 
     python -m pytest
 
-Run only the lightweight unit tests with:
+軽量なユニットテストのみを実行するには:
 
     python -m pytest tests/lib
 
-## Test strategy
+## テスト戦略
 
-The initial test suite focuses on lightweight modules that do not require:
+初期のテストスイートは、以下を必要としない軽量なモジュールに焦点を当てています:
 
-- live FastF1 data downloads
-- opening GUI windows
-- an OpenGL context
-- a running race replay session
+- FastF1のライブデータダウンロード
+- GUIウィンドウのオープン
+- OpenGLコンテキスト
+- 実行中のレースリプレイセッション
 
-The current suite includes:
+現在のテストスイートには以下が含まれます:
 
-- unit tests for time formatting and parsing
-- unit tests for tyre compound mapping
-- unit tests for season detection
-- unit tests for settings persistence with temporary files
-- smoke import tests for project modules
+- 時間のフォーマットとパースに関するユニットテスト
+- タイヤコンパウンドのマッピングに関するユニットテスト
+- シーズン検出に関するユニットテスト
+- 一時ファイルを使った設定の永続化に関するユニットテスト
+- プロジェクトモジュールのスモークインポートテスト
 
-Some import smoke tests may be skipped locally when optional runtime dependencies are not installed.
+一部のインポートスモークテストは、オプションのランタイム依存関係がインストールされていない場合、ローカルではスキップされることがあります。

@@ -1,12 +1,12 @@
-# Contributors
+# コントリビューター
 
-This project started with my own efforts, but it's feature list has grown thanks to the contributions of others. I want to make sure to acknowledge those who have helped improve and expand this project over time.
+このプロジェクトは私自身の取り組みから始まりましたが、他の方々の貢献のおかげで機能一覧が大きく成長しました。長年にわたってこのプロジェクトの改善・拡張に協力してくれた方々に、しっかりと感謝の意を示したいと思います。
 
-Thanks to the people who have helped build this project:
+このプロジェクトの構築に協力してくれた方々に感謝します:
 
-- [@saikasticguy](https://github.com/saikasticguy) - Created the weather telemetry feature.
-- [@matthewdotpy](https://github.com/matthewdotpy) - Updated the data fetching logic for much faster performance. (seriously, like 3x faster!)
-- [@NikosEvan](https://github.com/NikosEvan) - Added the lap counter feature.
-- [@bastuckn](https://github.com/bastuckn) - Added the playback speed indicator.
-- [@nitai-satapathy](https://github.com/nitai-satapathy) - Added the sprint session support for the race replay window.
-- [@AyushmanMalla](https://github.com/AyushmanMalla) - Added the resizeable window feature.
+- [@saikasticguy](https://github.com/saikasticguy) - 天候テレメトリ機能を作成。
+- [@matthewdotpy](https://github.com/matthewdotpy) - データ取得ロジックを更新し、大幅な高速化を実現。(本当に3倍くらい速くなりました!)
+- [@NikosEvan](https://github.com/NikosEvan) - ラップカウンター機能を追加。
+- [@bastuckn](https://github.com/bastuckn) - 再生速度インジケーターを追加。
+- [@nitai-satapathy](https://github.com/nitai-satapathy) - レースリプレイウィンドウにスプリントセッション対応を追加。
+- [@AyushmanMalla](https://github.com/AyushmanMalla) - ウィンドウのリサイズ機能を追加。

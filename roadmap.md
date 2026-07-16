@@ -1,42 +1,42 @@
-# F1 Race Replay Roadmap
+# F1 Race Replay ロードマップ
 
-Since launching this project, I've receieved a lot of feedback and feature requests from the community. I thought it would be helpful for everyone (including myself) to have a clear vision and roadmap for the future of this project, so if you are planning on contributing or using it, you know what to expect.
+このプロジェクトを公開してから、コミュニティから多くのフィードバックや機能リクエストをいただきました。貢献や利用を考えている方が何を期待できるかを把握できるよう、(自分自身も含めて)みんなにとって、このプロジェクトの明確なビジョンとロードマップを示すことが役立つと考えました。
 
-## Vision
+## ビジョン
 
-I want this project to be the hands-down best way for data-loving F1 fans to explore the wide variety of data generated during a race weekend. This means providing a rich, interactive experience that allows users to review races, laps, and sessions in a way that is both informative and engaging. Imagine your very own personal pitwall where you can analyze every detail of the race weekend.
+このプロジェクトを、データ好きなF1ファンがレースウィークエンド中に生成される多種多様なデータを探求するための、圧倒的にベストな手段にしたいと考えています。これは、ユーザーがレース、ラップ、セッションを、有益かつ魅力的な方法で振り返ることができる、リッチでインタラクティブな体験を提供することを意味します。レースウィークエンドのあらゆる詳細を分析できる、自分専用のピットウォールを想像してみてください。
 
-## Primary Goals
+## 主要な目標
 
-- **GUI Menu System:** Implement a user-friendly graphical interface to navigate through the different race weekends, sessions and available formats for reviewing data. ([@IAmTomShaw](https://github.com/IAmTomShaw) is currently working on this)
-- **Race Insight Charts:** Develop a suite of interactive charts and visualizations that provide deep insights into how the race or session progressed. Looking at things like track evolution, tyre strategies, pit stops, and driver performance over time, allowing users to understand more about the session.
-- **Practice Sessions:** Expand support to include practice sessions (FP1, FP2, FP3). I think this needs a combination of the telemetry analysis that is using for the Qualifying feature, mixed with the track position replay that is used for the race replay. I'm not sure how this is exactly going to work yet, but it's definitely needed. Maybe looking at the different runs that drivers do during practice, and comparing their lap times and tyre usage.
+- **GUIメニューシステム:** 異なるレースウィークエンド、セッション、データ閲覧のための利用可能なフォーマットをナビゲートできる、使いやすいグラフィカルインターフェースを実装する。([@IAmTomShaw](https://github.com/IAmTomShaw) が現在取り組んでいます)
+- **レースインサイトチャート:** レースやセッションがどのように進行したかを深く理解できる、インタラクティブなチャートや可視化のスイートを開発する。トラックの状態変化、タイヤ戦略、ピットストップ、ドライバーのパフォーマンスの推移といった要素を見ることで、ユーザーがセッションについてより深く理解できるようにする。
+- **プラクティスセッション:** プラクティスセッション(FP1、FP2、FP3)への対応を拡大する。これにはQualifying機能で使用しているテレメトリ分析と、レースリプレイで使用しているトラック位置のリプレイを組み合わせる必要があると考えています。具体的にどう実現するかはまだ確定していませんが、間違いなく必要な機能です。プラクティス中にドライバーが行う様々な走行を確認し、そのラップタイムやタイヤ使用状況を比較する形になるかもしれません。
 
-## Performance Enchancements & User Experience Improvements
+## パフォーマンス改善とユーザー体験の向上
 
-This project is growing quite quickly, which is fantastic, but is also means that its really easy to overlook performance and user experience optimizations. Some of the key areas I want to focus on include:
-- **Reducing Lag during race replay:** Rendering some of the UI elements is starting to cause noticeable lag during race replays, especially on lower-end devices. I want to optimize the rendering process to ensure a smooth experience for all users. (I have already started on this, but there's more work to be done)
-- **De-cluttering the UI:** As more features are added, the UI is starting to feel a bit overwhelming. I think it would be great to add better toggle options or preset view types to help usesrs focus on the data that matters most to them. This would also allow us to add more insights on the race replay without being limited by just the available screen space.
- 
-
-## Your Contributions
-
-If you would like to get involved with this project and help bring these features to life, please do feel free to reach out or submit a pull request. Your contributions are highly valued and will help shape the future of this project.
-
-# Contribution Guidelines
-
-To ensure a smooth collaboration process, please follow these guidelines when contributing to the project:
-- **Open Issues:** If you find a bug or have a feature request, please open an issue on GitHub with a clear description and any relevant details.
-- **Choosing what to build**: Feel free to pick any open issue that interests you. If you want to work on a new feature, please discuss it in an issue first or review the roadmap to ensure it aligns with the project's goals.
-- **Pull Requests:** When submitting a pull request, please ensure your code only includes changes related to the issue or feature you are addressing. Include a clear description of the changes made and reference the related issue. Also, if your change relates to any visual elements, please include screenshots, GIFs or screen recordings to illustrate the updates.
-- **Pull Request Discussions**: Be open to feedback and discussions on your pull requests. Constructive criticism is welcome and helps improve the quality of the project. If you are commenting on someone else's pull request, please be respectful and considerate in your feedback. Always ensure that your feedback is in line with the project's goals and guidelines, rather than personal preferences.
+このプロジェクトは急速に成長しており、それは素晴らしいことですが、同時にパフォーマンスやユーザー体験の最適化を見落としやすくなってしまいます。特に注力したい主要な領域は以下の通りです:
+- **レースリプレイ中のラグの削減:** 一部のUI要素のレンダリングが、特に低スペックのデバイスでレースリプレイ中に目に見えるラグを引き起こし始めています。すべてのユーザーがスムーズな体験を得られるよう、レンダリング処理を最適化したいと考えています。(すでに着手していますが、まだやるべきことが残っています)
+- **UIの整理:** 機能が増えるにつれて、UIが少し圧迫感を感じさせ始めています。ユーザーが最も重要なデータに集中できるよう、より良いトグルオプションやプリセットの表示タイプを追加できると良いと考えています。これにより、画面スペースの制約に縛られることなく、レースリプレイにさらに多くのインサイトを追加できるようになります。
 
 
-# Project Management
+## あなたの貢献
 
-Full transparency, this is my first open-source project where I've accepted contributions from others. Usually I like to work on projects solo and then just release my code when it's done. However, the amount of interest and enthusiasm from the F1 community has been incredible, so I want to make sure that every Developer has the opportunity to help build something great here. I'll do my best to keep this roadmap updated as the project evolves so that everyone is on the same page.
+このプロジェクトに関わり、これらの機能の実現に協力したいという方は、ぜひお気軽にご連絡いただくか、プルリクエストを送ってください。皆さんの貢献は非常に価値があり、このプロジェクトの未来を形作る力になります。
 
-You can get in touch with me via GitHub issues on this repository or reach out to me via the below channels:
+# 貢献ガイドライン
+
+スムーズな共同作業を実現するため、このプロジェクトに貢献する際は以下のガイドラインに従ってください:
+- **Issueを開く:** バグを見つけた場合や機能リクエストがある場合は、明確な説明と関連する詳細情報を添えてGitHub上でIssueを開いてください。
+- **取り組む内容の選び方**: 興味のある未対応のIssueであれば、どれでも自由に選んで取り組んでください。新機能に取り組みたい場合は、まずIssueで議論するか、ロードマップを確認してプロジェクトの目標と合致しているかを確認してください。
+- **プルリクエスト:** プルリクエストを送る際は、対応しているIssueや機能に関連する変更のみを含めるようにしてください。行った変更について明確な説明を記載し、関連するIssueを参照してください。また、ビジュアル要素に関する変更であれば、更新内容を示すスクリーンショット、GIF、または画面録画を含めてください。
+- **プルリクエストでの議論**: プルリクエストに対するフィードバックや議論には前向きに応じてください。建設的な批判は歓迎され、プロジェクトの品質向上に役立ちます。他の人のプルリクエストにコメントする場合は、敬意を持って配慮のあるフィードバックを心がけてください。フィードバックは個人的な好みではなく、常にプロジェクトの目標やガイドラインに沿ったものにしてください。
+
+
+# プロジェクト運営
+
+正直に言うと、これは私にとって他の人からの貢献を受け入れる初めてのオープンソースプロジェクトです。普段は一人でプロジェクトに取り組み、完成したらコードを公開するというスタイルを好んでいます。しかし、F1コミュニティからの関心と熱意が信じられないほど大きかったため、あらゆる開発者がここで何か素晴らしいものを作る手助けをする機会を持てるようにしたいと考えています。プロジェクトが進化していく中で、皆が同じ認識を持てるよう、このロードマップを最新の状態に保つよう最善を尽くします。
+
+このリポジトリのGitHub Issue経由、または以下のチャンネルから連絡を取ることができます:
 
 - Email: [tom@tomshaw.dev](mailto:tom@tomshaw.dev)
 - Instagram: [@tom.developer](https://instagram.com/tom.developer)
@@ -44,4 +44,4 @@ You can get in touch with me via GitHub issues on this repository or reach out t
 - TikTok: [@tom.developer](https://tiktok.com/@tom.developer)
 - Youtube: [@tom.developer](https://youtube.com/@tom.developer)
 
-Looking forward to building something awesome!!!
+一緒に素晴らしいものを作れることを楽しみにしています!!!

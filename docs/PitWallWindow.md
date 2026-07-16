@@ -1,30 +1,30 @@
-# PitWallWindow Developer Guide
+# PitWallWindow 開発者ガイド
 
-## Overview
+## 概要
 
-`PitWallWindow` is a base class that simplifies creating custom telemetry-enabled windows in the F1 Race Replay project. It handles all the complexity of connecting to the telemetry stream, allowing developers to focus solely on building their window's functionality.
+`PitWallWindow` は、F1 Race Replayプロジェクトでテレメトリ対応のカスタムウィンドウを作成する際の複雑さを軽減するベースクラスです。テレメトリストリームへの接続に関するすべての複雑な処理を担い、開発者はウィンドウ自体の機能構築だけに集中できます。
 
 ![PitWall Window Template](../resources/pit-wall-window-template.png)
 
-## Why Use PitWallWindow?
+## PitWallWindowを使う理由
 
-Without `PitWallWindow`, you would need to:
-- Create and configure a `TelemetryStreamClient`
-- Connect Qt signals for data reception, connection status, and errors
-- Handle proper cleanup when the window closes
-- Manage connection state and message counting
+`PitWallWindow` を使わない場合、以下を自分で行う必要があります:
+- `TelemetryStreamClient` の作成と設定
+- データ受信、接続状態、エラーに関するQtシグナルの接続
+- ウィンドウを閉じる際の適切なクリーンアップ処理
+- 接続状態とメッセージ数の管理
 
-With `PitWallWindow`, you simply:
-1. Extend the class
-2. Implement `setup_ui()` to create your interface
-3. Implement `on_telemetry_data()` to process data
+`PitWallWindow` を使えば、以下を行うだけで済みます:
+1. クラスを継承する
+2. `setup_ui()` を実装してインターフェースを作成する
+3. `on_telemetry_data()` を実装してデータを処理する
 
-## Using the Template
+## テンプレートの利用
 
-To quickly get started, use the [`pit_wall_window_template.py`](../src/gui/pit_wall_window_template.py) template file. It provides a pre-configured structure with all necessary imports and method stubs, so you can focus on implementing your insight's core logic.
+素早く始めるには、[`pit_wall_window_template.py`](../src/gui/pit_wall_window_template.py) テンプレートファイルを使用してください。必要なインポートとメソッドのひな型があらかじめ用意された構成になっているため、インサイトの中核ロジックの実装に集中できます。
 
 
-## Quick Start
+## クイックスタート
 
 ```python
 from src.gui.pit_wall_window import PitWallWindow
@@ -48,9 +48,9 @@ class MyInsightWindow(PitWallWindow):
             self.info_label.setText(f"Frame: {data['frame_index']}")
 ```
 
-Your window will automatically connect to the telemetry stream and start receiving data.
+ウィンドウは自動的にテレメトリストリームに接続し、データの受信を開始します。
 
-**Example:**
+**例:**
 
 ```python
 def on_telemetry_data(self, data):
@@ -67,14 +67,14 @@ def on_telemetry_data(self, data):
                 self.highlight_driver(code, speed)
 ```
 
-### `on_connection_status_changed(status)` (Optional)
+### `on_connection_status_changed(status)` (任意)
 
-Called when the connection state changes.
+接続状態が変化したときに呼び出されます。
 
-**Parameters:**
-- `status` (str): One of "Connected", "Connecting...", or "Disconnected"
+**パラメーター:**
+- `status` (str): "Connected"、"Connecting..."、"Disconnected" のいずれか
 
-**Example:**
+**例:**
 
 ```python
 def on_connection_status_changed(self, status):
@@ -84,29 +84,29 @@ def on_connection_status_changed(self, status):
         self.disable_controls()
 ```
 
-### `on_stream_error(error_msg)` (Optional)
+### `on_stream_error(error_msg)` (任意)
 
-Called when a stream error occurs. The error is already displayed in the status bar, but you can add custom handling.
+ストリームエラーが発生したときに呼び出されます。エラーはすでにステータスバーに表示されていますが、独自の処理を追加できます。
 
-**Parameters:**
-- `error_msg` (str): Description of the error
+**パラメーター:**
+- `error_msg` (str): エラーの説明
 
-**Example:**
+**例:**
 
 ```python
 def on_stream_error(self, error_msg):
     self.error_log.append(f"[{datetime.now()}] {error_msg}")
 ```
 
-## Built-in Features
+## 組み込み機能
 
-### Status Bar
+### ステータスバー
 
-Every `PitWallWindow` includes a status bar with:
-- **Connection Status**: Shows current connection state with color coding (green=connected, orange=connecting, red=disconnected)
-- **Message Counter**: Displays total messages received
+すべての `PitWallWindow` には以下を含むステータスバーが備わっています:
+- **接続ステータス**: 現在の接続状態を色分けして表示(緑=接続中、オレンジ=接続処理中、赤=切断)
+- **メッセージカウンター**: 受信した合計メッセージ数を表示
 
-You can add additional widgets to the status bar:
+ステータスバーには追加のウィジェットを加えることもできます:
 
 ```python
 def setup_ui(self):
@@ -117,13 +117,13 @@ def setup_ui(self):
     self.status_bar.addPermanentWidget(my_status)
 ```
 
-### Automatic Cleanup
+### 自動クリーンアップ
 
-The base class handles proper cleanup when the window closes, ensuring the telemetry client is stopped and resources are released.
+ベースクラスはウィンドウを閉じる際の適切なクリーンアップ処理を担い、テレメトリクライアントが停止され、リソースが解放されることを保証します。
 
-## Running Your Window
+## ウィンドウの実行
 
-### Standalone
+### スタンドアロン
 
 ```python
 if __name__ == "__main__":
@@ -133,9 +133,9 @@ if __name__ == "__main__":
     sys.exit(app.exec())
 ```
 
-### From Main Application
+### メインアプリケーションから
 
-Add a menu item or button in the main application:
+メインアプリケーションにメニュー項目やボタンを追加します:
 
 ```python
 def launch_my_insight(self):

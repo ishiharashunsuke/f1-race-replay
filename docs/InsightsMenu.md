@@ -1,26 +1,26 @@
 # Insights Menu
 
-## Overview
+## 概要
 
-The Insights Menu is a PySide6 window that launches automatically when the race replay starts. It provides quick access to telemetry analysis tools and insight windows. The menu stays open alongside the replay and allows you to launch multiple insight windows.
+Insights Menuは、レースリプレイの開始時に自動的に起動するPySide6ウィンドウです。テレメトリ分析ツールやインサイトウィンドウへの素早いアクセスを提供します。このメニューはリプレイと並行して開いたままになり、複数のインサイトウィンドウを起動できます。
 
 ![Insights Menu](../resources/insights-menu.png)
 
-### Active Insights
-- **Example Insight Window** - A working example demonstrating the PitWallWindow pattern
-- **Telemetry Stream Viewer** - View raw telemetry data in real-time
+### 現在利用可能なインサイト
+- **Example Insight Window** - PitWallWindowパターンを示す動作サンプル
+- **Telemetry Stream Viewer** - 生のテレメトリデータをリアルタイムで表示
 
-## Usage
+## 使い方
 
-The menu launches automatically when you start a race replay and open a "Race" session.
+レースリプレイを開始し、「Race」セッションを開くと、メニューは自動的に起動します。
 
-## Adding New Buttons to the Menu
+## メニューに新しいボタンを追加する
 
-To add a new insight button to the menu, follow these steps:
+メニューに新しいインサイトボタンを追加するには、以下の手順に従ってください:
 
-### Step 1: Create Your Insight Window
+### ステップ1: インサイトウィンドウを作成する
 
-First, create your insight window using the `PitWallWindow` base class:
+まず、`PitWallWindow` ベースクラスを使ってインサイトウィンドウを作成します:
 
 ```python
 # src/gui/my_custom_insight.py
@@ -49,9 +49,9 @@ class MyCustomInsight(PitWallWindow):
         self.data_label.setText(f"Error: {error_msg}")
 ```
 
-### Step 2: Add a Launch Method
+### ステップ2: 起動メソッドを追加する
 
-In `src/gui/insights_menu.py`, add a launch method for your insight:
+`src/gui/insights_menu.py` に、あなたのインサイト用の起動メソッドを追加します:
 
 ```python
 def launch_my_custom_insight(self):
@@ -63,11 +63,11 @@ def launch_my_custom_insight(self):
     self.opened_windows.append(window)
 ```
 
-### Step 3: Add the Button to a Category
+### ステップ3: カテゴリーにボタンを追加する
 
-In the `setup_ui()` method of `InsightsMenu`, add your button to an existing category or create a new one:
+`InsightsMenu` の `setup_ui()` メソッド内で、既存のカテゴリーにボタンを追加するか、新しいカテゴリーを作成します:
 
-**Adding to an existing category:**
+**既存のカテゴリーに追加する場合:**
 
 ```python
 content_layout.addWidget(self.create_category_section(
@@ -79,7 +79,7 @@ content_layout.addWidget(self.create_category_section(
 ))
 ```
 
-**Creating a new category:**
+**新しいカテゴリーを作成する場合:**
 
 ```python
 content_layout.addWidget(self.create_category_section(
@@ -90,76 +90,76 @@ content_layout.addWidget(self.create_category_section(
 ))
 ```
 
-### Step 4: Test Your Button
+### ステップ4: ボタンをテストする
 
-Run the menu standalone to test your new button:
+新しいボタンをテストするために、メニューを単体で実行します:
 
 ```bash
 python -m src.gui.insights_menu
 ```
 
-This will open the Insights Menu without starting a replay. The window wouldn't be connected to telemetry unless you start a replay, but you can verify that the button launches your insight window correctly.s
+これにより、リプレイを開始せずにInsights Menuが起動します。リプレイを開始しない限りウィンドウはテレメトリに接続されませんが、ボタンが正しくインサイトウィンドウを起動することは確認できます。
 
-## Architecture
+## アーキテクチャ
 
-### Menu Structure
+### メニューの構成
 ```
 InsightsMenu (QMainWindow)
-├── Header
-│   ├── Title: "🏎️ F1 Insights"
-│   └── Subtitle: "Launch telemetry insights and analysis tools"
-├── Scrollable Content (QScrollArea)
-│   ├── Category Section 1
-│   │   ├── Category Label (e.g., "EXAMPLE INSIGHTS")
-│   │   ├── Separator Line
-│   │   ├── Insight Button 1 (name + description)
-│   │   ├── Insight Button 2
+├── ヘッダー
+│   ├── タイトル: "🏎️ F1 Insights"
+│   └── サブタイトル: "Launch telemetry insights and analysis tools"
+├── スクロール可能なコンテンツ (QScrollArea)
+│   ├── カテゴリーセクション1
+│   │   ├── カテゴリーラベル (例: "EXAMPLE INSIGHTS")
+│   │   ├── 区切り線
+│   │   ├── インサイトボタン1 (名前 + 説明)
+│   │   ├── インサイトボタン2
 │   │   └── ...
-│   ├── Category Section 2
+│   ├── カテゴリーセクション2
 │   │   └── ...
-│   └── Stretch (pushes footer to bottom)
-└── Footer
-    ├── Info Label: "Requires telemetry stream enabled"
-    └── Close Menu Button
+│   └── ストレッチ (フッターを下部に押し出す)
+└── フッター
+    ├── 情報ラベル: "Requires telemetry stream enabled"
+    └── メニューを閉じるボタン
 ```
 
-### Key Components
+### 主要コンポーネント
 
 **`create_category_section(category_name, insights)`**
-- Creates a category section with multiple insight buttons
-- `insights`: List of tuples `(name, description, callback)`
-- Each tuple becomes a clickable button
+- 複数のインサイトボタンを含むカテゴリーセクションを作成する
+- `insights`: タプル `(name, description, callback)` のリスト
+- 各タプルがクリック可能なボタンになる
 
 **`create_insight_button(name, description, callback)`**
-- Creates a styled button with bold name and smaller description
-- Minimum height: 50px
-- Connects the button to the launch callback
+- 太字の名前と小さめの説明を持つスタイル付きボタンを作成する
+- 最小の高さ: 50px
+- ボタンを起動用のコールバックに接続する
 
-**`opened_windows` list**
-- Keeps references to all launched insight windows
-- Prevents Python from garbage collecting active windows
-- Windows remain open even if menu is closed
+**`opened_windows` リスト**
+- 起動済みのすべてのインサイトウィンドウへの参照を保持する
+- Pythonがアクティブなウィンドウをガベージコレクションしてしまうのを防ぐ
+- メニューが閉じられてもウィンドウは開いたままになる
 
-### Launch Process
+### 起動プロセス
 
-1. User starts replay with `python main.py --viewer`
-2. `main.py` calls `launch_insights_menu()` from `src.run_session`
-3. Menu window is created and shown
-4. User clicks insight buttons to open analysis windows
-5. Each insight launches in its own window with independent telemetry connection
+1. ユーザーが `python main.py --viewer` でリプレイを開始する
+2. `main.py` が `src.run_session` の `launch_insights_menu()` を呼び出す
+3. メニューウィンドウが作成され、表示される
+4. ユーザーがインサイトボタンをクリックして分析ウィンドウを開く
+5. 各インサイトは独立したテレメトリ接続を持つ、それぞれ専用のウィンドウで起動する
 
-## Customization
+## カスタマイズ
 
-### Styling
+### スタイリング
 
-The menu uses inline stylesheets (no external CSS). The default theme is dark with minimal styling:
+このメニューはインラインのスタイルシートを使用しており(外部CSSは使用しません)、デフォルトテーマは最小限のスタイリングのダークテーマです:
 
-- **Background**: Dark (inherits from system theme)
-- **Font**: Arial at various sizes (24pt title, 12pt buttons, 10pt descriptions)
-- **Buttons**: Minimum 50px height with name and description
-- **Cursor**: Pointing hand cursor on buttons
+- **背景**: ダーク(システムテーマから継承)
+- **フォント**: 各種サイズのArial (タイトル24pt、ボタン12pt、説明文10pt)
+- **ボタン**: 名前と説明付きで最小50pxの高さ
+- **カーソル**: ボタン上ではポインティングハンドカーソル
 
-To customize the appearance, edit the `setup_ui()` method and add a stylesheet:
+外観をカスタマイズするには、`setup_ui()` メソッドを編集してスタイルシートを追加します:
 
 ```python
 self.setStyleSheet("""
@@ -179,17 +179,17 @@ self.setStyleSheet("""
 """)
 ```
 
-### Window Size and Position
+### ウィンドウのサイズと位置
 
-Adjust in `__init__()`:
+`__init__()` 内で調整します:
 
 ```python
 self.setGeometry(50, 50, 300, 600)  # x, y, width, height
 ```
 
-### Button Layout and Appearance
+### ボタンのレイアウトと外観
 
-Modify `create_insight_button()` to customize buttons:
+`create_insight_button()` を修正してボタンをカスタマイズします:
 
 ```python
 def create_insight_button(self, name, description, callback):
@@ -213,8 +213,8 @@ def create_insight_button(self, name, description, callback):
     return button
 ```
 
-## See Also
+## 関連ドキュメント
 
-- [PitWallWindow.md](./PitWallWindow.md) - Base class for creating insights
-- [../src/gui/insights_menu.py](../src/gui/insights_menu.py) - Menu implementation
-- [../src/gui/example_pit_wall_window.py](../src/gui/example_pit_wall_window.py) - Example insight
+- [PitWallWindow.md](./PitWallWindow.md) - インサイト作成用のベースクラス
+- [../src/gui/insights_menu.py](../src/gui/insights_menu.py) - メニューの実装
+- [../src/gui/example_pit_wall_window.py](../src/gui/example_pit_wall_window.py) - インサイトの例
