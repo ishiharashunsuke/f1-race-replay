@@ -1,37 +1,37 @@
-# F1 Race Replay - Telemetry Stream Demo
+# F1 Race Replay - テレメトリストリームデモ
 
-This document provides instructions on how to use the telemetry stream feature which is currently in early demo stage. This allows you to see the raw telemetry data being streamed from the replay process in real-time, and is intended for developers who want to build custom tools and interfaces on top of the replay data.
+このドキュメントでは、現在初期デモ段階にあるテレメトリストリーム機能の使い方について説明します。この機能により、リプレイ処理からリアルタイムでストリーミングされる生のテレメトリデータを確認できます。リプレイデータの上にカスタムツールやインターフェースを構築したい開発者向けの機能です。
 
 ![Telemetry Stream Demo](./resources/telemetry-logger.png)
 
-## How to Use
+## 使い方
 
-Ensure you have the latest version of the application with telemetry support and have already setup an environment with the required dependencies (see `README.md` for setup instructions).
+テレメトリ対応の最新バージョンのアプリケーションを用意し、必要な依存関係がインストールされた環境をすでにセットアップ済みであることを確認してください(セットアップ手順は `README.md` を参照)。
 
-1. **Start the F1 Race Replay and pass the --telemetry flag:**
+1. **F1 Race Replayを起動し、--telemetry フラグを渡します:**
    ```bash
    python main.py --telemetry
    ```
 
-2. **Select a race session from the GUI.** The telemetry stream will start automatically when the replay begins.
+2. **GUIからレースセッションを選択します。** リプレイが開始すると、テレメトリストリームは自動的に開始されます。
 
-3. **The demo window will show:**
-   - **Raw telemetry stream**: JSON data as it comes from the race replay
-   - **Summary tab**: Session overview with message counts and current state
-   - **Drivers tab**: Current driver positions, speeds, and lap information  
-   - **Events tab**: Track status changes and race events
+3. **デモウィンドウには以下が表示されます:**
+   - **生のテレメトリストリーム**: レースリプレイから送られてくるそのままのJSONデータ
+   - **サマリータブ**: メッセージ数と現在の状態を含むセッション概要
+   - **ドライバータブ**: 現在のドライバー位置、速度、ラップ情報
+   - **イベントタブ**: トラックステータスの変化やレースイベント
 
-## Why this feature is huge!
+## この機能がすごい理由
 
-The telemetry stream provides a powerful way to access all the rich data from the race replay enabling you to build custom interfaces on top of the replay data.
+テレメトリストリームは、レースリプレイの豊富なデータすべてに強力な形でアクセスする手段を提供し、リプレイデータの上にカスタムインターフェースを構築できるようにします。
 
-The goal of this project is to build a pit wall style tool to replay races and sessions. So being able to access telemetry data in other windows outside of the main replay window is a key to unlocking a lot of potential features and customizations.
+このプロジェクトの目標は、レースやセッションをリプレイするピットウォールスタイルのツールを構築することです。そのため、メインのリプレイウィンドウの外にある他のウィンドウでもテレメトリデータにアクセスできることは、多くの潜在的な機能やカスタマイズを実現するための鍵となります。
 
-We're no longer limited to fitting everything into the replay window - we can build custom dashboards, data analysis tools etc that can run alongside the replay and provide a much richer experience.
+もはやすべてをリプレイウィンドウ内に収める必要はありません。リプレイと並行して動作するカスタムダッシュボードやデータ分析ツールなどを構築でき、はるかに豊かな体験を提供できます。
 
-## Telemetry Data Format
+## テレメトリデータのフォーマット
 
-The stream provides this data structure:
+このストリームは以下のデータ構造を提供します:
 
 ```json
 {
@@ -84,22 +84,22 @@ The stream provides this data structure:
 }
 ```
 
-### Safety Car Data
+### セーフティカーのデータ
 
-The `safety_car` field in each frame contains the simulated Safety Car position data. It is `null` when no Safety Car is deployed.
+各フレームの `safety_car` フィールドには、シミュレートされたセーフティカーの位置データが含まれます。セーフティカーが出動していない場合は `null` になります。
 
-| Field | Type | Description |
+| フィールド | 型 | 説明 |
 |-------|------|-------------|
-| `x` | float | World X coordinate of the Safety Car |
-| `y` | float | World Y coordinate of the Safety Car |
-| `phase` | string | Current animation phase: `"deploying"`, `"on_track"`, or `"returning"` |
-| `alpha` | float | Opacity value `0.0`–`1.0` for fade animation |
+| `x` | float | セーフティカーのワールドX座標 |
+| `y` | float | セーフティカーのワールドY座標 |
+| `phase` | string | 現在のアニメーションフェーズ: `"deploying"`(出動中)、`"on_track"`(コース上)、または `"returning"`(帰還中) |
+| `alpha` | float | フェードアニメーション用の不透明度 `0.0`〜`1.0` |
 
-> **Note:** The Safety Car position is simulated (placed ~500m ahead of the race leader) since the F1 API does not provide real SC GPS data. The `phase` field is useful for triggering visual effects in custom tools.
+> **注記:** F1のAPIは実際のセーフティカーのGPSデータを提供しないため、セーフティカーの位置はシミュレートされたもの(レースリーダーの約500m前方に配置)です。`phase` フィールドは、カスタムツールで視覚効果をトリガーする際に役立ちます。
 
-## Technical Details
+## 技術詳細
 
-- **Protocol**: TCP socket on `localhost:9999`
-- **Format**: JSON messages separated by newlines
-- **Threading**: Network handling runs in background thread
-- **UI Framework**: PySide6 (Qt for Python)
+- **プロトコル**: `localhost:9999` 上のTCPソケット
+- **フォーマット**: 改行区切りのJSONメッセージ
+- **スレッド処理**: ネットワーク処理はバックグラウンドスレッドで実行
+- **UIフレームワーク**: PySide6 (Python用Qt)

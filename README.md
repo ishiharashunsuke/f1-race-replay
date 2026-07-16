@@ -1,53 +1,53 @@
 # F1 Race Replay 🏎️ 🏁
 
-A Python application for visualizing Formula 1 race telemetry and replaying race events with interactive controls and a graphical interface.
+フォーミュラ1のレーステレメトリを可視化し、インタラクティブな操作とグラフィカルインターフェースでレースイベントをリプレイするPythonアプリケーションです。
 
 ![Race Replay Preview](./resources/preview.png)
 
-> **HUGE NEWS:** The telemetry stream feature is now in a usable state. See the [telemetry demo documentation](./telemetry.md) for access instructions, data format details, and usage ideas.
+> **重大ニュース:** テレメトリストリーム機能が実用可能な状態になりました。アクセス方法、データフォーマットの詳細、活用アイデアについては [telemetry demo documentation](./telemetry.md) を参照してください。
 
-## Features
+## 機能
 
-- **Race Replay Visualization:** Watch the race unfold with real-time driver positions on a rendered track.
-- **Safety Car Visualization:** See the Safety Car deploy from pit lane, lead the field, and return to pits — with animated transitions and pulsing glow effects.
-- **Insights Menu:** Floating menu for quick access to telemetry analysis tools (launches automatically with replay).
-- **Leaderboard:** See live driver positions and current tyre compounds.
-- **Lap & Time Display:** Track the current lap and total race time.
-- **Driver Status:** Drivers who retire or go out are marked as "OUT" on the leaderboard.
-- **Interactive Controls:** Pause, rewind, fast forward, and adjust playback speed using on-screen buttons or keyboard shortcuts.
-- **Legend:** On-screen legend explains all controls.
-- **Driver Telemetry Insights:** View speed, gear, DRS status, and current lap for selected drivers when selected on the leaderboard.
+- **レースリプレイの可視化:** レンダリングされたトラック上でリアルタイムのドライバー位置を見ながら、レースの展開を確認できます。
+- **セーフティカーの可視化:** セーフティカーがピットレーンから出動し、フィールドを先導し、ピットに戻る様子を、アニメーションによる遷移とパルス発光エフェクトとともに確認できます。
+- **Insights Menu:** テレメトリ分析ツールに素早くアクセスできるフローティングメニュー(リプレイと同時に自動起動)。
+- **Leaderboard:** ライブのドライバー位置と現在のタイヤコンパウンドを確認できます。
+- **Lap & Time Display:** 現在のラップとレースの総経過時間を追跡できます。
+- **Driver Status:** リタイアまたは脱落したドライバーは、リーダーボード上で「OUT」と表示されます。
+- **インタラクティブな操作:** 画面上のボタンまたはキーボードショートカットを使って、一時停止、巻き戻し、早送り、再生速度の調整ができます。
+- **凡例:** すべての操作を説明する画面上の凡例。
+- **ドライバーテレメトリインサイト:** リーダーボードで選択したドライバーの速度、ギア、DRSステータス、現在のラップを表示します。
 
-## Controls
+## 操作方法
 
-- **Pause/Resume:** SPACE or Pause button
-- **Rewind/Fast Forward:** ← / → or Rewind/Fast Forward buttons
-- **Playback Speed:** ↑ / ↓ or Speed button (cycles through 0.5x, 1x, 2x, 4x)
-- **Set Speed Directly:** Keys 1–4
-- **Restart**: **R** to restart replay
-- **Toggle DRS Zone**: **D** to hide/show DRS Zone
-- **Toggle Progress Bar**: **B** to hide/show progress bar
-- **Toggle Driver Names**: **L** to hide/show driver names on track
-- **Select driver/drivers**: Click to select driver or shift click to select multiple drivers
+- **一時停止/再開:** SPACE または Pauseボタン
+- **巻き戻し/早送り:** ← / → または Rewind/Fast Forwardボタン
+- **再生速度:** ↑ / ↓ または Speedボタン(0.5x、1x、2x、4xを順に切り替え)
+- **速度を直接指定:** キー 1〜4
+- **リスタート**: **R** でリプレイを再スタート
+- **DRSゾーンの表示切り替え**: **D** でDRSゾーンの表示/非表示
+- **プログレスバーの表示切り替え**: **B** でプログレスバーの表示/非表示
+- **ドライバー名の表示切り替え**: **L** でトラック上のドライバー名の表示/非表示
+- **ドライバーの選択**: クリックでドライバーを選択、Shiftクリックで複数選択
 
 
-## Safety Car
+## セーフティカー
 
-The replay includes a **simulated Safety Car** that appears on track whenever the F1 data indicates a Safety Car deployment (track status code `4`). Since the F1 API does not provide GPS telemetry for the actual Safety Car, its position is simulated based on the race leader's position.
+このリプレイには、F1データがセーフティカーの出動(トラックステータスコード `4`)を示している場合に、トラック上に現れる**シミュレートされたセーフティカー**が含まれます。F1のAPIは実際のセーフティカーのGPSテレメトリを提供しないため、その位置はレースリーダーの位置に基づいてシミュレートされます。
 
-### How it works
+### 仕組み
 
-- **Data source:** The Safety Car deployment timing comes from the real F1 track status data via FastF1 (`session.track_status`).
-- **Position simulation:** The SC is placed ~500 meters ahead of the race leader on the track reference polyline. This approximates where the real SC would be relative to the field.
-- **Three animation phases:**
-  - **Deploying** — The SC animates from the pit lane onto the track over ~3 seconds, with a pulsing glow and "SC DEPLOYING" label.
-  - **On Track** — The SC drives ahead of the leader with a steady amber glow and "SC" label.
-  - **Returning** — The SC animates back to the pit lane over ~3 seconds, with a fading pulsing glow and "SC IN" label.
-- **Visual appearance:** The SC is drawn as a larger orange/amber circle (8px radius vs 6px for regular cars) with an orange outline ring and always-visible "SC" label.
+- **データソース:** セーフティカー出動のタイミングは、FastF1(`session.track_status`)経由の実際のF1トラックステータスデータから取得します。
+- **位置のシミュレーション:** セーフティカーは、トラック基準のポリライン上でレースリーダーの約500m前方に配置されます。これにより、実際のセーフティカーがフィールドに対してどこにいるかを近似します。
+- **3つのアニメーションフェーズ:**
+  - **出動中(Deploying)** — セーフティカーは約3秒かけてピットレーンからトラックに向かってアニメーションし、パルス発光と「SC DEPLOYING」ラベルが表示されます。
+  - **コース上(On Track)** — セーフティカーは安定したアンバー色の発光と「SC」ラベルを伴い、リーダーの前を走行します。
+  - **帰還中(Returning)** — セーフティカーは約3秒かけてピットレーンに戻るアニメーションをし、フェードするパルス発光と「SC IN」ラベルが表示されます。
+- **見た目:** セーフティカーは、通常の車(半径6px)より大きいオレンジ/アンバー色の円(半径8px)として描画され、オレンジのアウトラインリングと常時表示の「SC」ラベルが付きます。
 
-### Technical details
+### 技術的な詳細
 
-The SC position computation happens in `_compute_safety_car_positions()` in `src/f1_data.py`. Each frame gets a `safety_car` field:
+セーフティカーの位置計算は、`src/f1_data.py` の `_compute_safety_car_positions()` で行われます。各フレームには `safety_car` フィールドが含まれます:
 
 ```json
 {
@@ -60,148 +60,148 @@ The SC position computation happens in `_compute_safety_car_positions()` in `src
 }
 ```
 
-| Field | Description |
+| フィールド | 説明 |
 |-------|-------------|
-| `x`, `y` | World coordinates of the SC |
-| `phase` | `"deploying"`, `"on_track"`, or `"returning"` |
-| `alpha` | Opacity value from `0.0` (invisible) to `1.0` (fully visible), used for fade in/out animation |
+| `x`, `y` | セーフティカーのワールド座標 |
+| `phase` | `"deploying"`(出動中)、`"on_track"`(コース上)、または `"returning"`(帰還中) |
+| `alpha` | フェードイン/アウトアニメーションに使用される、不透明度の値。`0.0`(非表示)〜`1.0`(完全表示) |
 
-> **Note:** If you have existing cached `.pkl` files from previous runs, you must re-run with `--refresh-data` to generate SC position data. Older cached files will simply show no Safety Car.
+> **注記:** 以前の実行で作成された既存のキャッシュ `.pkl` ファイルがある場合、セーフティカーの位置データを生成するには `--refresh-data` を付けて再実行する必要があります。古いキャッシュファイルでは、セーフティカーは単に表示されません。
 
-## Qualifying Session Support (in development)
+## Qualifyingセッション対応(開発中)
 
-Recently added support for Qualifying session replays with telemetry visualization including speed, gear, throttle, and brake over the lap distance. This feature is still being refined.
+Qualifyingセッションのリプレイに対応する機能を追加しました。ラップ距離に沿った速度、ギア、スロットル、ブレーキを含むテレメトリの可視化ができます。この機能はまだ改善が続けられています。
 
-## Requirements
+## 動作要件
 
 - Python 3.11+
 - [FastF1](https://github.com/theOehrly/Fast-F1)
 - [Arcade](https://api.arcade.academy/en/latest/)
 - numpy
 
-Install dependencies:
+依存関係のインストール:
 ```bash
 pip install -r requirements.txt
 ```
 
-FastF1 cache folder will be created automatically on first run. If it is not created, you can manually create a folder named `.fastf1-cache` in the project root
-> **First Run Notice:** Loading a session for the first time may take noticeably longer because telemetry data must be downloaded, processed, and cached locally. Subsequent launches of the same session are significantly faster..
+FastF1のキャッシュフォルダは初回実行時に自動的に作成されます。作成されない場合は、プロジェクトルートに `.fastf1-cache` という名前のフォルダを手動で作成してください
+> **初回実行に関する注意:** テレメトリデータのダウンロード、処理、ローカルへのキャッシュが必要なため、初めてセッションを読み込む際は目に見えて時間がかかることがあります。同じセッションの2回目以降の起動は大幅に高速化されます。
 
-## Environment Setup
+## 環境構築
 
-To get started with this project locally, you can follow these steps:
+このプロジェクトをローカルで始めるには、以下の手順に従ってください:
 
-1. **Clone the Repository:**
+1. **リポジトリをクローンする:**
    ```bash
    git clone https://github.com/IAmTomShaw/f1-race-replay
     cd f1-race-replay
     ```
-2. **Create a Virtual Environment:**
-    This process differs based on your operating system.
-    - On macOS/Linux:
+2. **仮想環境を作成する:**
+    この手順はOSによって異なります。
+    - macOS/Linuxの場合:
       ```bash
       python3 -m venv venv
       source venv/bin/activate
       ```
-    - On Windows:
+    - Windowsの場合:
       ```bash
       python -m venv venv
       .\venv\Scripts\activate
       ```
-3. **Install Dependencies:**
+3. **依存関係をインストールする:**
     ```bash
     pip install -r requirements.txt
     ```
 
-4. **Run the Application:**
-    You can now run the application using the instructions in the Usage section below.
-## Troubleshooting
-If the pull data proccess fails, run:
+4. **アプリケーションを実行する:**
+    以下のUsageセクションの手順に従って、アプリケーションを実行できます。
+## トラブルシューティング
+データ取得処理が失敗する場合は、以下を実行してください:
 ```bash
 pip install --upgrade fastf1
 ```
 
-## Usage
+## 使い方
 
-**DEFAULT GUI MENU:** To use the new GUI menu system, you can simply run:
+**デフォルトのGUIメニュー:** 新しいGUIメニューシステムを使うには、以下を実行するだけです:
 ```bash
 python main.py
 ```
 
 ![GUI Menu Preview](./resources/gui-menu.png)
 
-This will open a graphical interface where you can select the year and round of the race weekend you want to replay. This is still a new feature, so please report any issues you encounter.
+これにより、リプレイしたいレースウィークエンドの年とラウンドを選択できるグラフィカルインターフェースが開きます。まだ新しい機能のため、問題が発生した場合はご報告ください。
 
-**OPTIONAL CLI MENU:** To use the CLI menu system, you can simply run:
+**オプションのCLIメニュー:** CLIメニューシステムを使うには、以下を実行するだけです:
 ```bash
 python main.py --cli
 ```
 
 ![CLI Menu Preview](./resources/cli-menu.gif)
 
-This will prompt you with series of questions and a list of options to make your choice from using the arrow keys and enter key.
+これにより、矢印キーとエンターキーを使って選択できる、一連の質問と選択肢のリストが表示されます。
 
-If you would already know the year and round number of the session you would like to watch, you run the commands directly as follows:
+視聴したいセッションの年とラウンド番号がすでに分かっている場合は、以下のようにコマンドを直接実行できます:
 
-Run the main script and specify the year and round:
+メインスクリプトを実行し、年とラウンドを指定します:
 ```bash
 python main.py --viewer --year 2025 --round 12
 ```
 
-To run without HUD:
+HUDなしで実行する場合:
 ```bash
 python main.py --viewer --year 2025 --round 12 --no-hud
 ```
 
-To run a Sprint session (if the event has one), add `--sprint`:
+スプリントセッション(そのイベントにある場合)を実行するには、`--sprint` を追加します:
 ```bash
 python main.py --viewer --year 2025 --round 12 --sprint
 ```
 
-The application will load a pre-computed telemetry dataset if you have run it before for the same event. To force re-computation of telemetry data, use the `--refresh-data` flag:
+同じイベントで以前実行したことがある場合、アプリケーションは事前計算済みのテレメトリデータセットを読み込みます。テレメトリデータの再計算を強制するには、`--refresh-data` フラグを使用します:
 ```bash
 python main.py --viewer --year 2025 --round 12 --refresh-data
 ```
 
-### Qualifying Session Replay
+### Qualifyingセッションのリプレイ
 
-To run a Qualifying session replay, use the `--qualifying` flag:
+Qualifyingセッションのリプレイを実行するには、`--qualifying` フラグを使用します:
 ```bash
 python main.py --viewer --year 2025 --round 12 --qualifying
 ```
 
-To run a Sprint Qualifying session (if the event has one), add `--sprint`:
+Sprint Qualifyingセッション(そのイベントにある場合)を実行するには、`--sprint` を追加します:
 ```bash
 python main.py --viewer --year 2025 --round 12 --qualifying --sprint
 ```
 
-## File Structure
+## ファイル構成
 
 ```
 f1-race-replay/
-├── main.py                    # Entry point, handles session loading and starts the replay
-├── requirements.txt           # Python dependencies
-├── README.md                  # Project documentation
-├── roadmap.md                 # Planned features and project vision
+├── main.py                    # エントリーポイント。セッションの読み込みとリプレイの開始を行う
+├── requirements.txt           # Pythonの依存関係
+├── README.md                  # プロジェクトドキュメント
+├── roadmap.md                 # 計画中の機能とプロジェクトのビジョン
 ├── resources/
-│   └── preview.png           # Race replay preview image
+│   └── preview.png           # レースリプレイのプレビュー画像
 ├── src/
-│   ├── f1_data.py            # Telemetry loading, processing, frame generation & SC position simulation
-│   ├── arcade_replay.py      # Visualization and UI logic
-│   └── ui_components.py      # UI components like buttons and leaderboard
+│   ├── f1_data.py            # テレメトリの読み込み、処理、フレーム生成 & セーフティカー位置のシミュレーション
+│   ├── arcade_replay.py      # 可視化とUIロジック
+│   └── ui_components.py      # ボタンやリーダーボードなどのUIコンポーネント
 │   ├── interfaces/
-│   │   └── qualifying.py     # Qualifying session interface and telemetry visualization
-│   │   └── race_replay.py    # Race replay interface, SC rendering & telemetry visualization
+│   │   └── qualifying.py     # Qualifyingセッションのインターフェースとテレメトリの可視化
+│   │   └── race_replay.py    # レースリプレイのインターフェース、セーフティカーの描画 & テレメトリの可視化
 │   └── lib/
-│       └── tyres.py          # Type definitions for telemetry data structures
-│       └── time.py           # Time formatting utilities
-└── .fastf1-cache/            # FastF1 cache folder (created automatically upon first run)
-└── computed_data/            # Computed telemetry data (created automatically upon first run)
+│       └── tyres.py          # テレメトリデータ構造の型定義
+│       └── time.py           # 時間フォーマット用ユーティリティ
+└── .fastf1-cache/            # FastF1キャッシュフォルダ(初回実行時に自動作成)
+└── computed_data/            # 計算済みテレメトリデータ(初回実行時に自動作成)
 ```
 
-## Building Custom Telemetry Windows
+## カスタムテレメトリウィンドウの構築
 
-When you start a race replay, an **Insights Menu** automatically appears, providing quick access to various telemetry analysis tools. You can easily create custom insight windows that receive live telemetry data using the `PitWallWindow` base class:
+レースリプレイを開始すると、**Insights Menu** が自動的に表示され、様々なテレメトリ分析ツールに素早くアクセスできます。`PitWallWindow` ベースクラスを使うことで、ライブのテレメトリデータを受信するカスタムインサイトウィンドウを簡単に作成できます:
 
 ```python
 from src.gui.pit_wall_window import PitWallWindow
@@ -216,58 +216,58 @@ class MyInsightWindow(PitWallWindow):
         pass
 ```
 
-The `PitWallWindow` base class handles all telemetry stream connection logic automatically, allowing you to focus solely on your window's functionality.
+`PitWallWindow` ベースクラスは、テレメトリストリーム接続に関するロジックをすべて自動で処理するため、ウィンドウの機能そのものだけに集中できます。
 
-**Key Features:**
-- Automatic connection to telemetry stream
-- Built-in status bar with connection state
-- Proper cleanup on window close
-- Simple API - just implement `setup_ui()` and `on_telemetry_data()`
+**主な特徴:**
+- テレメトリストリームへの自動接続
+- 接続状態を示す組み込みステータスバー
+- ウィンドウを閉じる際の適切なクリーンアップ
+- シンプルなAPI - `setup_ui()` と `on_telemetry_data()` を実装するだけ
 
-**Documentation & Examples:**
-- See [docs/PitWallWindow.md](./docs/PitWallWindow.md) for complete guide
-- See [docs/InsightsMenu.md](./docs/InsightsMenu.md) for adding insights to the menu
-- Run the example: `python -m src.gui.example_pit_wall_window`
-- Test the menu: `python -m src.gui.insights_menu`
+**ドキュメントとサンプル:**
+- 完全なガイドは [docs/PitWallWindow.md](./docs/PitWallWindow.md) を参照
+- メニューへのインサイト追加方法は [docs/InsightsMenu.md](./docs/InsightsMenu.md) を参照
+- サンプルの実行: `python -m src.gui.example_pit_wall_window`
+- メニューのテスト: `python -m src.gui.insights_menu`
 
-## Customization
+## カスタマイズ
 
-- Change track width, colors, and UI layout in `src/arcade_replay.py`.
-- Adjust telemetry processing in `src/f1_data.py`.
-- Create custom telemetry windows using `PitWallWindow` base class (see above).
+- `src/arcade_replay.py` でトラックの幅、色、UIレイアウトを変更できます。
+- `src/f1_data.py` でテレメトリ処理を調整できます。
+- `PitWallWindow` ベースクラスを使ってカスタムテレメトリウィンドウを作成できます(上記参照)。
 
-## Contributing
+## 貢献について
 
-There have been several contributions from the community that have helped enhance this project. I have added a [contributors.md](./contributors.md) file to acknowledge those who have contributed features and improvements.
+このプロジェクトの機能拡張に協力してくれた、コミュニティからの貢献がいくつもあります。機能や改善を貢献してくれた方々への謝辞として、[contributors.md](./contributors.md) ファイルを追加しました。
 
-If you would like to contribute, feel free to:
+貢献したい場合は、お気軽に以下を行ってください:
 
-- Open pull requests for UI improvements or new features.
-- Report issues on GitHub.
+- UIの改善や新機能のプルリクエストを送る。
+- GitHub上で問題を報告する。
 
-Please see [roadmap.md](./roadmap.md) for planned features and project vision.
+計画中の機能やプロジェクトのビジョンについては [roadmap.md](./roadmap.md) を参照してください。
 
-# Known Issues
+# 既知の問題
 
-- If you are using a `conda` environment, you might need to install a few extra packages if you get this error:
+- `conda` 環境を使用している場合、以下のエラーが出たら追加のパッケージをインストールする必要があるかもしれません:
 ```
 arcade.application.NoOpenGLException: Unable to create an OpenGL 3.3+ context. Check to make sure your system supports OpenGL 3.3 or higher
 ```
-You can easily fix this by running this command:
+以下のコマンドを実行することで簡単に解決できます:
 ```bash
 $ conda install -c conda-forge libstdcxx-ng
 ```
-Thanks to @el-mandaloriano for showing how to resolve this issue: #12
-- The leaderboard appears to be inaccurate for the first few corners of the race. The leaderboard is also temporarily affected by a driver going in the pits. At the end of the race, the leaderboard is sometimes affected by the drivers' final x,y positions being further ahead than other drivers. These are known issues caused by inaccuracies in the telemetry and are being worked on for future releases. It's likely that these issues will be fixed in stages as improving the leaderboard accuracy is a complex task.
+この問題の解決方法を教えてくれた @el-mandaloriano に感謝します: #12
+- レースの最初の数コーナーではリーダーボードが不正確になることがあります。また、ドライバーがピットに入る際にも一時的にリーダーボードが影響を受けます。レース終了時には、ドライバーの最終x,y位置が他のドライバーより前方になってしまうことでリーダーボードが影響を受けることがあります。これらはテレメトリの不正確さに起因する既知の問題であり、今後のリリースに向けて対応中です。リーダーボードの精度向上は複雑な課題であるため、これらの問題は段階的に修正されていく可能性が高いです。
 
-## 📝 License
+## 📝 ライセンス
 
-This project is licensed under the MIT License.
+このプロジェクトはMITライセンスの下で提供されています。
 
-## ⚠️ Disclaimer
+## ⚠️ 免責事項
 
-No copyright infringement intended. Formula 1 and related trademarks are the property of their respective owners. All data used is sourced from publicly available APIs and is used for educational and non-commercial purposes only.
+著作権侵害の意図はありません。Formula 1および関連する商標は、それぞれの権利者の所有物です。使用されているすべてのデータは、公開されているAPIから取得したものであり、教育目的および非営利目的でのみ使用されています。
 
 ---
 
-Built with ❤️ by [Tom Shaw](https://tomshaw.dev)
+[Tom Shaw](https://tomshaw.dev) が ❤️ を込めて開発
